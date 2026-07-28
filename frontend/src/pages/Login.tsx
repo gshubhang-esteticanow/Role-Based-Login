@@ -13,20 +13,7 @@ import {
   UserCheck
 } from 'lucide-react';
 import { useAuth } from '@/context/AuthContext';
-
-// Esteticanow Logo Component matching design
-const LogoBrand: React.FC = () => (
-  <div className="flex items-center gap-2 select-none">
-    <div className="relative w-8 h-8 rounded-full bg-[#8064F7] text-white flex items-center justify-center font-black text-lg shadow-sm">
-      <span className="leading-none pr-0.5 italic font-sans">e</span>
-      <span className="absolute top-1.5 right-1.5 w-1.5 h-1.5 bg-white rounded-full"></span>
-    </div>
-    <div className="text-xl font-extrabold tracking-tight">
-      <span className="text-[#7C64F7]">estetica</span>
-      <span className="text-[#A496F9]">now</span>
-    </div>
-  </div>
-);
+import logo from '@/assets/logo.png';
 
 export const Login: React.FC = () => {
   const navigate = useNavigate();
@@ -154,7 +141,7 @@ export const Login: React.FC = () => {
     <div className="min-h-screen bg-gradient-to-br from-[#F5F2FF] via-[#F1ECFF] to-[#ECE6FF] flex flex-col justify-between p-4 sm:p-6 font-sans text-gray-800 select-none">
       {/* Top Navbar Header */}
       <header className="w-full max-w-7xl mx-auto flex items-center justify-between">
-        <LogoBrand />
+        <img src={logo} alt="esteticanow" className="h-9 object-contain" />
         <div className="hidden sm:flex items-center gap-1.5 text-xs font-medium text-[#7C64F7] bg-white/80 backdrop-blur-md px-3.5 py-1.5 rounded-full border border-purple-100/60 shadow-2xs">
           <Sparkles className="w-3.5 h-3.5 text-[#7C64F7]" />
           <span>Estetica Portal</span>
@@ -170,7 +157,7 @@ export const Login: React.FC = () => {
             <button
               type="button"
               onClick={() => switchRoleTab('employee')}
-              className={`flex-1 py-2.5 px-2.5 rounded-full text-s font-medium transition-all duration-200 flex items-center justify-center gap-1.5 cursor-pointer border-0 ${activeRole === 'employee'
+              className={`flex-1 py-2.5 px-2.5 rounded-full text-xs sm:text-sm font-medium transition-all duration-200 flex items-center justify-center gap-1.5 cursor-pointer border-0 ${activeRole === 'employee'
                 ? 'bg-white text-[#7C64F7] font-bold shadow-xs'
                 : 'text-[#6B7280] hover:text-gray-900'
                 }`}
@@ -185,7 +172,7 @@ export const Login: React.FC = () => {
             <button
               type="button"
               onClick={() => switchRoleTab('manager')}
-              className={`flex-1 py-2.5 px-2.5 rounded-full text-s font-medium transition-all duration-200 flex items-center justify-center gap-1.5 cursor-pointer border-0 ${activeRole === 'manager'
+              className={`flex-1 py-2.5 px-2.5 rounded-full text-xs sm:text-sm font-medium transition-all duration-200 flex items-center justify-center gap-1.5 cursor-pointer border-0 ${activeRole === 'manager'
                 ? 'bg-white text-[#7C64F7] font-bold shadow-xs'
                 : 'text-[#6B7280] hover:text-gray-900'
                 }`}
@@ -200,7 +187,7 @@ export const Login: React.FC = () => {
             <button
               type="button"
               onClick={() => switchRoleTab('owner')}
-              className={`flex-1 py-2.5 px-2.5 rounded-full text-s font-medium transition-all duration-200 flex items-center justify-center gap-1.5 cursor-pointer border-0 ${activeRole === 'owner'
+              className={`flex-1 py-2.5 px-2.5 rounded-full text-xs sm:text-sm font-medium transition-all duration-200 flex items-center justify-center gap-1.5 cursor-pointer border-0 ${activeRole === 'owner'
                 ? 'bg-white text-[#7C64F7] font-bold shadow-xs'
                 : 'text-[#6B7280] hover:text-gray-900'
                 }`}
