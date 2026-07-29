@@ -80,7 +80,7 @@ export const router = createBrowserRouter([
       {
         path: 'manager/dashboard',
         element: (
-          <ProtectedRoute allowedRoles={['owner', 'manager']}>
+          <ProtectedRoute allowedRoles={['manager']}>
             <ManagerDashboard />
           </ProtectedRoute>
         ),
@@ -88,7 +88,7 @@ export const router = createBrowserRouter([
       {
         path: 'employee/dashboard',
         element: (
-          <ProtectedRoute allowedRoles={['owner', 'manager', 'employee']}>
+          <ProtectedRoute allowedRoles={['employee']}>
             <EmployeeDashboard />
           </ProtectedRoute>
         ),
