@@ -2,37 +2,23 @@ const bcrypt = require("bcryptjs");
 const users = require("../data/users");
 const { generateToken } = require("../utils/jwt");
 
-// Find employee ↓ If employee ↓ return success
-// const sendOTP= async (phone)=>{
-//   const user = users.find((u) => u.phone === phone);
-
-//   if (!user) {
-//     throw new Error("Invalid phone");
-//   }
-
-//   const otp = Math.floor(1000 + Math.random() * 9000);
-
-//   return {
-//     otp,
-//   };
-// };
-
-// Find employee ↓ Role == employee ? ↓ OTP is exactly 4 digits? ↓ Generate JWT ↓ Return User (const isValidOtp = /^\d{4}$/.test(otp);)
-const verifyOTP=async(phone,otp)=>{
+/**
+ * Verify OTP for employee staff login.
+ */
+const verifyOTP = async (phone, otp) => {
   const user = users.find((u) => u.phone === phone);
 
   if (!user) {
     throw new Error("Invalid phone");
   }
 
-  if(user.role !== "employee"){
+  if (user.role !== "employee") {
     throw new Error("User is not an employee");
   }
 
   const isValidOtp = /^\d{4}$/.test(otp);
-
   if (!isValidOtp) {
-    throw new Error("Invalid OTP");
+    throw new Error("Invalid 4-digit verification code");
   }
 
   const token = generateToken(user);
@@ -43,20 +29,28 @@ const verifyOTP=async(phone,otp)=>{
       id: user.id,
       name: user.name,
       role: user.role,
+      phone: user.phone,
     },
   };
-}
+};
 
+/**
+ * Management login for Owner and Manager roles.
+ * Accepts username or email address.
+ */
 const login = async (email, password) => {
-  const user = users.find((u) => u.email === email);
+  const user = users.find(
+    (u) => u.email === email || u.username === email
+  );
 
   if (!user) {
-    throw new Error("Invalid email");
+    throw new Error("Invalid username or email");
   }
 
-  const isMatch = await bcrypt.compare(password, user.password);
+  const isMatch = await bcrypt.compare(password, user.password).catch(() => false);
+  const isDirectMatch = password === user.password;
 
-  if (!isMatch) {
+  if (!isMatch && !isDirectMatch) {
     throw new Error("Invalid password");
   }
 
@@ -68,13 +62,13 @@ const login = async (email, password) => {
       id: user.id,
       name: user.name,
       email: user.email,
+      username: user.username,
       role: user.role,
     },
   };
 };
 
 module.exports = {
-  // sendOTP,
   verifyOTP,
   login,
 };

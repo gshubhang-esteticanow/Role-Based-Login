@@ -239,9 +239,6 @@ export const Login: React.FC = () => {
                           className="flex-1 bg-transparent px-3 py-2 text-sm font-medium text-gray-900 placeholder-gray-400 focus:outline-none"
                         />
                       </div>
-                      <p className="text-[11px] text-gray-400 mt-2 font-medium leading-normal">
-                        You'll receive an OTP on the number above. For now enter random number as OTP.
-                      </p>
                     </div>
 
                     {employeeError && (

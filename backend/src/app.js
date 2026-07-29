@@ -7,7 +7,12 @@ const dashboardRoutes = require("./routes/dashboard.routes");
 const app = express();
 
 // Middlewares
-app.use(cors());
+app.use(
+    cors({
+        origin: true,
+        credentials: true,
+    })
+);
 app.use(express.json());
 
 // Health Check

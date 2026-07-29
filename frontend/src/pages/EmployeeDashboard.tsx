@@ -1,10 +1,12 @@
-import React from 'react';
+import React, { useState, useEffect } from 'react';
 import { useAuth } from '@/hooks/useAuth';
+import { getEmployeeDashboard } from '@/api/dashboard.api';
 import {
   User,
   Calendar,
   Clock,
   CheckCircle2,
+  AlertCircle,
   Sparkles,
   Phone,
   Scissors,
@@ -13,6 +15,22 @@ import {
 
 export const EmployeeDashboard: React.FC = () => {
   const { user } = useAuth();
+  const [apiMessage, setApiMessage] = useState<string>('Connecting to backend...');
+  const [apiSuccess, setApiSuccess] = useState<boolean | null>(null);
+
+  useEffect(() => {
+    getEmployeeDashboard()
+      .then((res) => {
+        if (res.data && res.data.message) {
+          setApiMessage(res.data.message);
+          setApiSuccess(true);
+        }
+      })
+      .catch((err) => {
+        setApiMessage(err.response?.data?.message || 'Failed to connect to employee endpoint');
+        setApiSuccess(false);
+      });
+  }, []);
 
   const employeeAppointments = [
     { time: '10:00 AM - 11:00 AM', client: 'Sarah Jenkins', service: 'Luxury Facial Treatment', duration: '60 mins', status: 'Completed', notes: 'Prefers lavender scent' },
@@ -28,9 +46,24 @@ export const EmployeeDashboard: React.FC = () => {
         <div className="absolute top-0 right-0 -mr-16 -mt-16 w-64 h-64 bg-white/10 rounded-full blur-2xl pointer-events-none" />
         <div className="relative z-10 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
           <div>
-            <div className="flex items-center gap-2 bg-white/20 backdrop-blur-md px-3 py-1 rounded-full w-fit text-xs font-semibold text-emerald-100 mb-3 border border-white/20">
-              <User className="w-3.5 h-3.5" />
-              <span>Staff / Employee Portal</span>
+            <div className="flex items-center gap-2 mb-3">
+              <div className="flex items-center gap-2 bg-white/20 backdrop-blur-md px-3 py-1 rounded-full text-xs font-semibold text-emerald-100 border border-white/20">
+                <User className="w-3.5 h-3.5" />
+                <span>Staff / Employee Portal</span>
+              </div>
+
+              {apiSuccess !== null && (
+                <div
+                  className={`flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-bold backdrop-blur-md border ${
+                    apiSuccess
+                      ? 'bg-emerald-500/20 text-emerald-100 border-emerald-300/30'
+                      : 'bg-red-500/20 text-red-100 border-red-300/30'
+                  }`}
+                >
+                  {apiSuccess ? <CheckCircle2 className="w-3.5 h-3.5 text-emerald-300" /> : <AlertCircle className="w-3.5 h-3.5 text-red-300" />}
+                  <span>Backend: {apiMessage}</span>
+                </div>
+              )}
             </div>
             <h1 className="text-2xl sm:text-4xl font-black tracking-tight">
               Employee Dashboard
